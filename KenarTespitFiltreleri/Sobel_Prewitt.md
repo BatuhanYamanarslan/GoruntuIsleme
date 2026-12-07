@@ -1,0 +1,12 @@
+# Sobel ve Prewitt operatörlerinin karşılaştırılması
+
+Prewitt ve Sobel, gri seviye görüntülerde birinci türeve dayalı kenar bulma yöntemleridir. İki operatör de 3×3 çekirdeklerle yatay ve dikey yönlerdeki parlaklık değişimini ölçer. Gx, x yönündeki değişimi ve ağırlıklı olarak dikey kenarları, Gy ise y yönündeki değişimi ve yatay kenarları gösterir. İki yanıtın kareleri toplamının karekökü alınarak yön bağımsız gradyan büyüklüğü elde edilir.
+
+Prewitt çekirdeklerinde türev yönüne dik olan üç piksel eşit ağırlıktadır. Sobel çekirdeklerinde orta satır veya sütunun ağırlığı 2, diğerlerinin ağırlığı 1'dir. Bu nedenle Sobel, yerel ağırlıklı ortalama ile türev hesabını birleştirir. Aynı ideal parlaklık basamağında Sobel yanıtının sayısal büyüklüğü Prewitt'ten farklıdır. Bu fark tek başına daha doğru kenar bulunduğunu göstermez.
+
+Deneyde her iki operatör aynı gri görüntüye hem doğrudan hem de 5×5 Gauss yumuşatmasından sonra uygulanmıştır. Yumuşatma rastgele yüksek frekanslı değişimlerin etkisini azaltır, ancak küçük ayrıntıları ve birbirine yakın kenarları da zayıflatabilir. Yönsel yanıtlar ve gradyan büyüklükleri ayrı kaydedilir. Görselleştirme için büyüklükler ayrı ayrı 0–255 aralığına ölçeklenir, ikili kenar haritalarında her operatörün en yüksek büyüklüğünün %20'si eşik olarak kullanılır. Bu ortak göreli eşik, farklı çekirdek kazançları nedeniyle aynı mutlak eşikten daha uygun bir karşılaştırma sağlar, yine de eşik seçimine duyarlıdır.
+
+Süre ölçümünde her yöntemin beş çalıştırmasının medyanı alınır ve Gauss ön işlemi kullanılan durumlarda süreye dahil edilir. Dosya okuma, kaydetme ve grafik çizimi ölçüm dışında bırakılır. Doğruluk değerlendirmesi, gerçek kenar maskesi varsa bu maske ile yapılır. Maskesiz gerçek görüntüde OpenCV Canny yalnızca bir benzerlik referansıdır. Ayrıca geometrik sınırları bilinen sentetik görüntü üzerinde bağımsız değerlendirme yapılır. Bir piksel komşuluk toleranslı precision, recall ve F1, kenar konumundaki küçük farklılıklara izin verir.
+
+Sonuçta Prewitt basit ve yorumlanabilir bir başlangıç yöntemidir. Sobel'in ağırlıklandırması farklı yerel yanıtlar üretir, fakat hangi yöntemin daha iyi olduğu görüntü, gürültü, eşik ve seçilen ölçüte bağlıdır. Karşılaştırma tablosundaki ölçümler ve kaydedilen yönsel görüntüler birlikte değerlendirilmelidir. Kenarların kalınlığı, süre ve F1 ayrı özelliklerdir, birinin iyi olması diğerlerinin de iyi olduğunu garanti etmez.
+
